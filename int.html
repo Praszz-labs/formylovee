@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Matrix Heart</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+overflow:hidden;
+font-family:cam code;
+}
+
+canvas{
+display:block;
+}
+
+#text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+color:#ff9adf;
+font-size:70px;
+opacity:0;
+transition:opacity 1.5s;
+text-shadow:0 0 20px #ff4fcf;
+}
+
+.tenor-gif-embed{
+display: flex;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+z-index:5;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="c"></canvas>
+
+<div id="text"></div>
+
+
+
+<script>
+
+let showFinalHeart = false
+let heartOpacity = 0
+let heartFadeOut = false
+
+const canvas = document.getElementById("c")
+const ctx = canvas.getContext("2d")
+
+canvas.width = window.innerWidth
+canvas.height = window.innerHeight
+
+const fontSize = 14
+const columns = canvas.width / fontSize
+const drops = Array(Math.floor(columns)).fill(1)
+
+function isHeart(x,y){
+
+x = (x-canvas.width/2)/150
+y = -(y-canvas.height/2)/150
+
+return Math.pow(x*x+y*y-1,3)-x*x*y*y*y <= 0
+}
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.08)"
+ctx.fillRect(0,0,canvas.width,canvas.height)
+
+ctx.font = fontSize + "px monospace"
+
+for(let i=0;i<drops.length;i++){
+
+const number = Math.floor(Math.random()*10)
+
+let x = i*fontSize
+let y = drops[i]*fontSize
+
+if(isHeart(x,y)){
+ctx.fillStyle = "#ff6ec7"
+}else{
+ctx.fillStyle = "#ff2e88"
+}
+
+ctx.fillText(number,x,y)
+
+if(y > canvas.height && Math.random()>0.975){
+drops[i]=0
+}
+
+drops[i]++
+
+}
+
+}
+
+setInterval(draw,33)
+
+const text = document.getElementById("text")
+
+function showText(){
+
+text.innerHTML="Happy"
+text.style.opacity=1
+
+setTimeout(()=>{
+
+text.style.opacity=0
+
+setTimeout(()=>{
+
+text.innerHTML="Birthday"
+text.style.opacity=1
+
+setTimeout(()=>{
+
+text.style.opacity=0
+
+setTimeout(()=>{
+
+text.innerHTML="Alyssa"
+text.style.opacity=1
+
+setTimeout(()=>{
+
+text.style.opacity=0
+
+setTimeout(()=>{
+
+showFinalHeart = true
+
+},1500)
+
+},2500)
+
+},1500)
+
+},2500)
+
+},1500)
+
+},2500)
+
+}
+
+setTimeout(showText,1500)
+
+</script>
+
+</body>
+</html>
